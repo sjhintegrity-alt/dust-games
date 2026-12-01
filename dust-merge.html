@@ -183,52 +183,10 @@
   }
   .reward:active{transform:translateY(1px);}
   .reward[disabled]{opacity:.42; filter:grayscale(.4);}
-  .reward::after{
-    content:"AD"; position:absolute; left:5px; top:3px;
-    font-size:7.5px; font-weight:900; letter-spacing:.3px;
-    color:#c9a273; opacity:.85;
-  }
   #hud, #foot{
     width:100%;
     max-width:calc(var(--board-w, 100%) + 20px);
     margin-left:auto; margin-right:auto;
-  }
-
-  .ad-slot{
-    position:relative;
-    display:flex; align-items:center; gap:8px;
-    background:linear-gradient(180deg,#fffdf7,#f8efdf);
-    border:1px dashed var(--line-strong);
-    border-radius:12px;
-    padding:6px 8px 6px 30px;
-    min-height:48px;
-    box-shadow:var(--shadow-sm);
-    cursor:pointer;
-    overflow:hidden;
-  }
-  .ad-slot:active{transform:translateY(1px);}
-  .ad-tag{
-    position:absolute; left:6px; top:5px;
-    font-size:8px; font-weight:900; letter-spacing:.5px;
-    color:#fff; background:#c9b49a;
-    border-radius:3px; padding:1px 3px;
-  }
-  .ad-thumb{
-    width:34px; height:34px; flex:0 0 auto; border-radius:9px;
-    background:radial-gradient(circle at 40% 30%, #ffe9b0, #ffcf5c 70%, #f0b23a);
-    display:flex; align-items:center; justify-content:center;
-    font-size:18px;
-    box-shadow:inset 0 -2px 4px rgba(180,120,30,.25);
-  }
-  .ad-text{display:flex; flex-direction:column; min-width:0; line-height:1.2;}
-  .ad-text b{font-size:12px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  .ad-text small{font-size:10px; color:var(--ink-soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  .ad-cta{
-    margin-left:auto; flex:0 0 auto;
-    font-size:11px; font-weight:800; color:#fff;
-    background:linear-gradient(180deg,#8ed3b2,#63b992);
-    padding:6px 11px; border-radius:999px;
-    box-shadow:0 2px 6px rgba(80,150,120,.28);
   }
 
   /* ---------- OVERLAYS ---------- */
@@ -298,32 +256,6 @@
   .over-best{font-size:12px; color:var(--ink-soft); font-weight:600; margin-top:6px;}
   .over-best b{color:var(--ink);}
 
-  /* rewarded ad */
-  .ad-player{
-    position:relative; margin-top:12px;
-    border-radius:16px; overflow:hidden;
-    aspect-ratio:16/9;
-    background:linear-gradient(135deg,#ffe6b8,#ffd28a 45%,#ffbb6b);
-    display:flex; align-items:center; justify-content:center;
-    box-shadow:inset 0 0 0 1px rgba(180,130,60,.18);
-  }
-  .ad-player-inner{
-    display:flex; flex-direction:column; align-items:center; gap:2px;
-    color:#6b4a22; text-align:center; padding:10px;
-  }
-  .ad-player-inner .ad-player-emoji{font-size:34px; animation:bob 2s ease-in-out infinite;}
-  .ad-player-inner b{font-size:14px; font-weight:900;}
-  .ad-player-inner small{font-size:11px; opacity:.8; font-weight:700;}
-  .ad-count{
-    position:absolute; top:8px; right:8px;
-    background:rgba(50,35,20,.72); color:#fff;
-    font-size:12px; font-weight:900; min-width:24px; height:24px; border-radius:999px;
-    display:flex; align-items:center; justify-content:center;
-  }
-  .ad-progress{position:absolute; left:0; bottom:0; height:4px; width:100%; background:rgba(255,255,255,.45);}
-  .ad-progress i{display:block; height:100%; width:0%; background:#fff; transition:width .2s linear;}
-  .ad-note{font-size:11px; color:var(--ink-faint); text-align:center; margin:10px 0 0; line-height:1.4;}
-
   /* dex */
   .verse{
     font-size:11px; color:var(--ink-soft); line-height:1.5;
@@ -354,7 +286,7 @@
     .reward{font-size:11px;}
   }
   @media (min-height:820px){
-    .ad-slot{min-height:54px;}
+    #stage{padding-top:6px;}
   }
 
   /* 가로로 눕힌 휴대폰: 세로 화면 안내 */
@@ -415,12 +347,6 @@
         <span class="ico">🫙</span><span class="txt">통 흔들기</span><em id="nShake">2</em>
       </button>
     </div>
-    <div class="ad-slot" id="adSlot" role="button" tabindex="0">
-      <span class="ad-tag">AD</span>
-      <div class="ad-thumb">🪙</div>
-      <div class="ad-text"><b>먼지가족 용돈 연구소</b><small>초등 금융 습관 · 1분 쇼츠</small></div>
-      <span class="ad-cta">보기</span>
-    </div>
   </footer>
 </div>
 
@@ -429,26 +355,6 @@
     <span>📱</span>
     <b>세로 화면에 맞춰 만들었어요</b>
     <small>휴대폰을 세로로 돌려 주세요</small>
-  </div>
-</div>
-
-<div class="overlay" id="ovAd" hidden>
-  <div class="sheet ad-sheet">
-    <div class="sheet-head"><h2 id="adTitle">광고 보상</h2><span style="font-size:11px;font-weight:800;color:var(--ink-faint)">보상형 광고 · 목업</span></div>
-    <div class="ad-player">
-      <div class="ad-player-inner">
-        <div class="ad-player-emoji">🪙</div>
-        <b>먼지가족 용돈 연구소 #3</b>
-        <small>게임 결제 3초 규칙</small>
-      </div>
-      <div class="ad-count" id="adCount">5</div>
-      <div class="ad-progress"><i id="adProgress"></i></div>
-    </div>
-    <p class="ad-note">프로토타입용 목업 광고입니다. 실제 광고나 결제는 일어나지 않아요.</p>
-    <div class="sheet-actions">
-      <button class="btn ghost" id="adCancel" type="button">그만 보기</button>
-      <button class="btn primary" id="adClaim" type="button" disabled>보상 받기</button>
-    </div>
   </div>
 </div>
 
@@ -471,7 +377,7 @@
     <div class="over-score"><span>점수</span><strong id="overScore">0</strong></div>
     <div class="over-best">최고 <b id="overBest">0</b> · 도달한 최고 단계 <b id="overTier">티끌</b></div>
     <div class="sheet-actions col">
-      <button class="btn primary" id="btnRevive" type="button">광고 보고 이어하기 <em id="nRevive">1</em></button>
+      <button class="btn primary" id="btnRevive" type="button">이어하기 <em id="nRevive">1</em></button>
       <button class="btn" id="btnRestart" type="button">다시 하기</button>
       <button class="btn ghost" id="btnOverDex" type="button">도감 보기</button>
     </div>
@@ -900,7 +806,7 @@ var DustMergeCore = (function () {
     return g;
   }
 
-  /* ---- 보상형 광고 보상 3종 ---- */
+  /* ---- 판당 보상 3종 (먼지 지우기 · 통 흔들기 · 이어하기) ---- */
   function eraseHighest(g) {
     if (!g.balls.length) return null;
     var idx = -1, best = Infinity;
@@ -1823,46 +1729,6 @@ var DustMergeCore = (function () {
     if (modalsOpen === 0 && !game.over) game.paused = false;
   }
 
-  /* ---------- 보상형 광고(목업) ---------- */
-  var adTimer = null, adOnClaim = null, adOnCancel = null;
-  var AD_SECONDS = 5;
-
-  function showRewardAd(title, onClaim, onCancel) {
-    adOnClaim = onClaim || null;
-    adOnCancel = onCancel || null;
-    el('adTitle').textContent = title;
-    var claim = el('adClaim');
-    claim.disabled = true;
-    claim.textContent = '보상 받기';
-    var remain = AD_SECONDS;
-    el('adCount').textContent = remain;
-    el('adProgress').style.width = '0%';
-    openModal(el('ovAd'));
-    clearInterval(adTimer);
-    adTimer = setInterval(function () {
-      remain -= 0.1;
-      if (remain <= 0.0001) {
-        clearInterval(adTimer);
-        adTimer = null;
-        el('adCount').textContent = '✓';
-        el('adProgress').style.width = '100%';
-        claim.disabled = false;
-      } else {
-        el('adCount').textContent = Math.ceil(remain);
-        el('adProgress').style.width = ((AD_SECONDS - remain) / AD_SECONDS * 100).toFixed(1) + '%';
-      }
-    }, 100);
-  }
-
-  function endAd(claimed) {
-    if (adTimer) { clearInterval(adTimer); adTimer = null; }
-    closeModal(el('ovAd'));
-    var fn = claimed ? adOnClaim : adOnCancel;
-    adOnClaim = null;
-    adOnCancel = null;
-    if (typeof fn === 'function') fn();
-  }
-
   /* ---------- 진화 도감 ---------- */
   function isUnlocked(t) { return unlocked.indexOf(t) >= 0; }
 
@@ -2070,51 +1936,36 @@ var DustMergeCore = (function () {
     if (game.over) return;
     if (game.stamina.erase <= 0) { toast('이번 판에서는 다 썼어요'); return; }
     if (!game.balls.length) { toast('지울 먼지가 없어요'); return; }
-    showRewardAd('먼지 1개 지우기', function () {
-      game.stamina.erase--;
-      var b = Core.eraseHighest(game);
-      if (b) Sfx.pop();
-      updateHud();
-      toast('가장 위 먼지를 지웠어요');
-    });
+    game.stamina.erase--;
+    var b = Core.eraseHighest(game);
+    if (b) Sfx.pop();
+    updateHud();
+    toast('가장 위 먼지를 지웠어요');
   });
 
   el('btnShake').addEventListener('click', function () {
     if (game.over) return;
     if (game.stamina.shake <= 0) { toast('이번 판에서는 다 썼어요'); return; }
     if (!game.balls.length) { toast('흔들 먼지가 없어요'); return; }
-    showRewardAd('통 흔들기', function () {
-      game.stamina.shake--;
-      Core.shake(game, 1);
-      Sfx.tap();
-      updateHud();
-    });
+    game.stamina.shake--;
+    Core.shake(game, 1);
+    Sfx.tap();
+    updateHud();
   });
 
   el('btnRevive').addEventListener('click', function () {
     if (game.stamina.revive <= 0) return;
     closeModal(el('ovOver'));
-    showRewardAd('광고 보고 이어하기', function () {
-      game.stamina.revive--;
-      Core.revive(game);
-      updateHud();
-      toast('이어서 해 보세요!');
-    }, function () {
-      openModal(el('ovOver'));
-    });
+    game.stamina.revive--;
+    Core.revive(game);
+    updateHud();
+    toast('이어서 해 보세요!');
   });
 
   el('btnRestart').addEventListener('click', restart);
   el('btnOverDex').addEventListener('click', function () {
     closeModal(el('ovOver'));
     openDex();
-  });
-
-  el('adClaim').addEventListener('click', function () { if (!this.disabled) { Sfx.reward(); endAd(true); } });
-  el('adCancel').addEventListener('click', function () { endAd(false); });
-
-  el('adSlot').addEventListener('click', function () {
-    toast('목업 광고 자리예요. 실제 광고는 나오지 않아요');
   });
 
   /* ---------- 메인 루프 ---------- */
@@ -2140,7 +1991,6 @@ var DustMergeCore = (function () {
   /* ---------- 시작 ---------- */
   function boot() {
     el('btnSound').textContent = muted ? '🔇' : '🔊';
-    el('ovAd').style.zIndex = '60';
     updateHud();
     layout();
     window.addEventListener('resize', function () { layout(); });

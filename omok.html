@@ -51,7 +51,6 @@ html.theme-classic {
   --dotBlack: radial-gradient(circle at 34% 28%, #7f7f8c, #23232b 62%, #07070a);
   --dotWhite: radial-gradient(circle at 34% 28%, #ffffff, #f3eee2 62%, #cdc4b1);
   --shadow: 0 10px 26px rgba(104, 72, 28, 0.1);
-  --bannerBg: rgba(255, 252, 244, 0.96);
 }
 
 html.theme-dust {
@@ -69,7 +68,6 @@ html.theme-dust {
   --dotBlack: radial-gradient(circle at 34% 28%, #9a8bf4, #5745c2 62%, #2c2063);
   --dotWhite: radial-gradient(circle at 34% 28%, #fffdf6, #ffeccb 62%, #f0c68f);
   --shadow: 0 10px 26px rgba(214, 138, 158, 0.16);
-  --bannerBg: rgba(255, 250, 246, 0.97);
 }
 
 /* ===================== 레이아웃 ===================== */
@@ -79,9 +77,9 @@ html.theme-dust {
   margin: 0 auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "top" "set" "board" "pro" "guide";
+  grid-template-areas: "top" "set" "board" "guide";
   gap: 10px;
-  padding-bottom: 96px;
+  padding-bottom: 24px;
 }
 
 .rightCol { display: contents; }
@@ -89,7 +87,6 @@ html.theme-dust {
 .topbar { grid-area: top; }
 .settings { grid-area: set; }
 .boardCard { grid-area: board; }
-.proCard { grid-area: pro; }
 .guide { grid-area: guide; }
 
 @media (min-width: 900px) {
@@ -100,7 +97,7 @@ html.theme-dust {
       "top   top"
       "board side";
     gap: 14px 20px;
-    padding-bottom: 104px;
+    padding-bottom: 28px;
     align-items: start;
   }
   .rightCol {
@@ -193,14 +190,6 @@ html.theme-dust {
   transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 .chip:active { transform: scale(0.96); }
-
-.chipPro {
-  background: linear-gradient(140deg, #ffd873, #ffa25c);
-  border-color: rgba(255, 160, 90, 0.6);
-  color: #5c3a12;
-  letter-spacing: 0.02em;
-}
-.chipPro.on { background: linear-gradient(140deg, #ffcf5a, #ff8f45); }
 
 /* ===================== 패널 공통 ===================== */
 .panel {
@@ -392,87 +381,6 @@ html.theme-dust {
 .actBtn:active { transform: scale(0.97); background: var(--accentSoft); }
 .actIcon { font-size: 14px; line-height: 1; }
 
-.badge {
-  position: absolute;
-  top: -5px;
-  right: -3px;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 5px;
-  border-radius: 9px;
-  background: var(--accent);
-  color: #fff;
-  font-size: 10px;
-  font-weight: 800;
-  display: grid;
-  place-items: center;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-}
-.badge.hide { display: none; }
-
-/* ===================== PRO 카드 ===================== */
-.proCard {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(150deg, #fff7e4, #ffe8ea 62%, #ffe3ef);
-  border-color: rgba(226, 158, 120, 0.3);
-}
-html.theme-classic .proCard { background: linear-gradient(150deg, #fff6e3, #f8e7c9 60%, #f3dcc0); }
-
-.proCard h2 {
-  margin: 0 0 2px;
-  font-size: 14px;
-  font-weight: 900;
-  letter-spacing: -0.01em;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.proCard .proPrice { font-size: 11.5px; font-weight: 700; color: #a35a2c; margin: 0 0 8px; }
-html.theme-dust .proCard .proPrice { color: #b35a76; }
-
-.proList {
-  margin: 0 0 10px;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 4px;
-}
-.proList li {
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--ink);
-  opacity: 0.82;
-  display: flex;
-  gap: 6px;
-  align-items: flex-start;
-  line-height: 1.45;
-}
-.proList li::before {
-  content: "✓";
-  color: #d9793a;
-  font-weight: 900;
-  font-size: 11px;
-  line-height: 1.5;
-}
-html.theme-dust .proList li::before { color: #e0728f; }
-
-.proCta {
-  width: 100%;
-  height: 38px;
-  border-radius: 12px;
-  border: 0;
-  background: linear-gradient(135deg, #ffb35c, #ff8a5c);
-  color: #fff;
-  font-size: 12.5px;
-  font-weight: 800;
-  box-shadow: 0 4px 12px rgba(240, 140, 80, 0.3);
-}
-.proCta.on {
-  background: linear-gradient(135deg, #7ac9a8, #4faa87);
-  box-shadow: 0 4px 12px rgba(80, 170, 130, 0.3);
-}
-
 /* ===================== 가이드 ===================== */
 .guide h2 {
   margin: 0 0 6px;
@@ -502,91 +410,6 @@ html.theme-dust .proList li::before { color: #e0728f; }
   opacity: 0.7;
 }
 .guide b { color: var(--ink); font-weight: 800; opacity: 1; }
-
-/* ===================== 하단 배너 광고 ===================== */
-.adBanner {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 40;
-  background: var(--bannerBg);
-  border-top: 1px solid var(--panelBorder);
-  box-shadow: 0 -6px 22px rgba(90, 60, 30, 0.08);
-  padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  transition: transform 0.3s ease, opacity 0.3s ease;
-}
-.adBanner.gone { transform: translateY(110%); opacity: 0; pointer-events: none; }
-
-.adInner {
-  max-width: 980px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-
-.adTag {
-  flex: 0 0 auto;
-  font-size: 8.5px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  color: #8b8f94;
-  border: 1px solid #a9adb2;
-  border-radius: 4px;
-  padding: 1px 3px;
-  line-height: 1.35;
-}
-
-.adBody { flex: 1 1 auto; min-width: 0; }
-.adTitle {
-  font-size: 12.5px;
-  font-weight: 800;
-  color: var(--ink);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  transition: opacity 0.25s ease;
-}
-.adSub {
-  font-size: 10.5px;
-  font-weight: 600;
-  color: var(--sub);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  margin-top: 1px;
-}
-.adTitle.fade, .adSub.fade { opacity: 0; }
-
-.adCta {
-  flex: 0 0 auto;
-  height: 32px;
-  padding: 0 10px;
-  border-radius: 9px;
-  border: 0;
-  background: var(--accent);
-  color: var(--accentInk);
-  font-size: 11.5px;
-  font-weight: 800;
-  white-space: nowrap;
-}
-.adClose {
-  flex: 0 0 auto;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  border: 0;
-  background: transparent;
-  color: #b3b0aa;
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1;
-  display: grid;
-  place-items: center;
-}
 
 /* ===================== 오버레이 공통 ===================== */
 .overlay {
@@ -636,14 +459,6 @@ html.theme-dust .modal { background: #fffdfb; color: #5b4537; }
   color: #8b7358;
   font-weight: 600;
 }
-.modal .fine {
-  font-size: 10.5px;
-  color: #a89e92;
-  margin: 10px 0 0;
-  font-weight: 600;
-  line-height: 1.5;
-}
-
 .btnRow { display: grid; gap: 7px; }
 
 .btnPrimary {
@@ -670,72 +485,11 @@ html.theme-dust .modal { background: #fffdfb; color: #5b4537; }
   font-weight: 800;
 }
 
-/* PRO 모달 */
-.proModalList { text-align: left; margin: 4px 0 14px; padding: 0; list-style: none; display: grid; gap: 7px; }
-.proModalList li { font-size: 12.5px; font-weight: 600; color: #6b5540; display: flex; gap: 8px; align-items: flex-start; line-height: 1.45; }
-.proModalList li span:first-child { font-size: 14px; line-height: 1.3; }
-.proModalList b { font-weight: 900; color: #3a2b18; }
-
-/* 광고 모달 */
-.adStage {
-  position: relative;
-  border-radius: 14px;
-  overflow: hidden;
-  background: linear-gradient(150deg, #fff1d8, #ffd9e4 55%, #e6dcff);
-  padding: 18px 14px 20px;
-  margin: 4px 0 12px;
-  text-align: center;
-}
-html.theme-classic .adStage { background: linear-gradient(150deg, #f6e3c1, #e6cfa8 60%, #d8bd93); }
-.adStage .mockLabel {
-  position: absolute;
-  top: 7px;
-  left: 8px;
-  font-size: 8.5px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  color: #8b7a66;
-  background: rgba(255, 255, 255, 0.7);
-  border-radius: 4px;
-  padding: 1px 4px;
-}
-.adStage .adHeadline { font-size: 15px; font-weight: 900; letter-spacing: -0.02em; margin: 8px 0 3px; color: #4a3728; }
-.adStage .adCopy { font-size: 11.5px; font-weight: 600; color: #7a6552; line-height: 1.45; }
-.adStage .adShapes { display: flex; justify-content: center; gap: 6px; margin-bottom: 4px; }
-.adStage i {
-  display: block;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 34% 30%, #a99cff, #6a58d6 65%, #3b2d8a);
-  box-shadow: 0 2px 6px rgba(80, 60, 160, 0.25);
-}
-.adStage i:nth-child(2) { background: radial-gradient(circle at 34% 30%, #fffdf6, #ffe3b4 65%, #eebf85); }
-.adStage i:nth-child(3) { background: radial-gradient(circle at 34% 30%, #ffc8d8, #ff90b0 65%, #e0698c); }
-
-.adProgress {
-  height: 5px;
-  border-radius: 3px;
-  background: #eee6da;
-  overflow: hidden;
-  margin-bottom: 10px;
-}
-.adProgress > span {
-  display: block;
-  height: 100%;
-  width: 0%;
-  border-radius: 3px;
-  background: linear-gradient(90deg, #ffb35c, #ff8a5c);
-  transition: width 0.9s linear;
-}
-
-#adBtn:disabled { opacity: 0.55; box-shadow: none; }
-
 /* ===================== 토스트 ===================== */
 .toast {
   position: fixed;
   left: 50%;
-  bottom: calc(80px + env(safe-area-inset-bottom));
+  bottom: calc(24px + env(safe-area-inset-bottom));
   transform: translate(-50%, 12px);
   z-index: 90;
   max-width: min(88vw, 420px);
@@ -755,7 +509,7 @@ html.theme-classic .adStage { background: linear-gradient(150deg, #f6e3c1, #e6cf
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 @media (min-width: 900px) {
-  .toast { bottom: calc(90px + env(safe-area-inset-bottom)); }
+  .toast { bottom: calc(28px + env(safe-area-inset-bottom)); }
 }
 
 /* ===================== SVG 애니메이션 ===================== */
@@ -811,7 +565,7 @@ html.theme-classic .adStage { background: linear-gradient(150deg, #f6e3c1, #e6cf
 /* 가로 모드 폰: 핵심 UI만 남기고 보드를 키운다 */
 @media (max-height: 540px) and (orientation: landscape) {
   body { padding-top: 6px; }
-  .app { padding-bottom: 74px; gap: 8px; }
+  .app { padding-bottom: 10px; gap: 8px; }
   .topbar { padding: 0; }
   .brandMark { width: 34px; height: 34px; border-radius: 11px; }
   .brandText h1 { font-size: 18px; }
@@ -819,9 +573,8 @@ html.theme-classic .adStage { background: linear-gradient(150deg, #f6e3c1, #e6cf
   .panel { padding: 8px 10px; border-radius: 14px; }
   .settings { gap: 4px; }
   .seg button { height: 28px; font-size: 12px; }
-  .proCard, .guide { display: none; }
+  .guide { display: none; }
   .boardCard { width: min(100%, calc(74vh + 20px)); margin-inline: auto; }
-  .adSub { display: none; }
 }
 
 </style>
@@ -841,7 +594,6 @@ html.theme-classic .adStage { background: linear-gradient(150deg, #f6e3c1, #e6cf
       <button type="button" id="themeBtn" class="chip" aria-label="테마 전환">
         <span id="themeBtnIcon">🪵</span><span id="themeBtnLabel">클래식</span>
       </button>
-      <button type="button" id="proBtn" class="chip chipPro" aria-label="PRO 안내">PRO</button>
     </div>
   </header>
 
@@ -874,22 +626,11 @@ html.theme-classic .adStage { background: linear-gradient(150deg, #f6e3c1, #e6cf
       </div>
     </section>
 
-    <section class="panel proCard" id="proCard">
-      <h2>오목 PRO</h2>
-      <p class="proPrice">월 2,900원 · 광고 없이 즐기기</p>
-      <ul class="proList">
-        <li>배너·전면 광고 완전 제거</li>
-        <li>힌트 무제한</li>
-        <li>먼지가족 테마 전체 이용</li>
-      </ul>
-      <button type="button" class="proCta" id="proCardBtn">PRO 안내 보기</button>
-    </section>
-
     <section class="panel guide">
       <h2>플레이 가이드</h2>
       <ul>
         <li><b>무르기</b> AI전에서는 내 수와 AI 수를 함께 되돌려요.</li>
-        <li><b>힌트</b> 무료 3회 제공, 이후에는 광고를 보면 받을 수 있어요.</li>
+        <li><b>힌트</b> 횟수 제한 없이 무료로, 좋은 자리를 바로 알려드려요.</li>
         <li><b>렌주룰</b> 흑의 3·3, 4·4, 장목은 금수이며 판에 ✕로 표시돼요.</li>
         <li><b>2인 대전</b> 한 기기에서 흑·백을 번갈아 둘 수 있어요.</li>
       </ul>
@@ -909,24 +650,11 @@ html.theme-classic .adStage { background: linear-gradient(150deg, #f6e3c1, #e6cf
     </div>
     <div class="actions">
       <button type="button" class="actBtn" id="undoBtn"><span class="actIcon">↩</span><span>무르기</span></button>
-      <button type="button" class="actBtn" id="hintBtn"><span class="actIcon">💡</span><span>힌트</span><span class="badge" id="hintBadge">3</span></button>
+      <button type="button" class="actBtn" id="hintBtn"><span class="actIcon">💡</span><span>힌트</span></button>
       <button type="button" class="actBtn" id="restartBtn"><span class="actIcon">⟳</span><span>다시 시작</span></button>
     </div>
   </main>
 
-</div>
-
-<!-- 하단 배너 광고 (목업) -->
-<div class="adBanner" id="adBanner">
-  <div class="adInner">
-    <span class="adTag">AD</span>
-    <div class="adBody">
-      <div class="adTitle" id="adTitle">먼지가족 용돈 기입장 PDF</div>
-      <div class="adSub" id="adSub">초등 자녀 금융 습관, 3초 만에 무료로 받기</div>
-    </div>
-    <button type="button" class="adCta" id="adCta">받기</button>
-    <button type="button" class="adClose" id="adClose" aria-label="광고 제거 안내">✕</button>
-  </div>
 </div>
 
 <!-- 결과 -->
@@ -939,46 +667,6 @@ html.theme-classic .adStage { background: linear-gradient(150deg, #f6e3c1, #e6cf
       <button type="button" class="btnPrimary" id="resultAgain">다시 두기</button>
       <button type="button" class="btnGhost" id="resultClose">판 보기</button>
     </div>
-    <p class="fine">무료 버전에서는 새 판 시작 전에 전면 광고가 표시됩니다.</p>
-  </div>
-</div>
-
-<!-- PRO 안내 -->
-<div class="overlay" id="proOverlay" hidden>
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="proTitle">
-    <div class="bigEmoji">💎</div>
-    <h3 id="proTitle">오목 PRO</h3>
-    <p>광고 없이, 힌트 무제한으로.</p>
-    <ul class="proModalList">
-      <li><span>🚫</span><span><b>배너·전면 광고 제거</b> — 게임에만 집중</span></li>
-      <li><span>💡</span><span><b>힌트 무제한</b> — 막힐 때마다 바로 확인</span></li>
-      <li><span>🎨</span><span><b>모든 테마</b> — 클래식 우드 + 먼지가족</span></li>
-    </ul>
-    <div class="btnRow">
-      <button type="button" class="btnPrimary" id="proTrial">PRO 체험하기</button>
-      <button type="button" class="btnGhost" id="proClose">나중에</button>
-    </div>
-    <p class="fine">프로토타입 목업입니다. 실제 결제는 일어나지 않으며 언제든 되돌릴 수 있어요.</p>
-  </div>
-</div>
-
-<!-- 광고 (보상형 / 전면) -->
-<div class="overlay" id="adOverlay" hidden>
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="adModalTitle">
-    <h3 id="adModalTitle">광고</h3>
-    <p id="adModalDesc">잠시 후 힌트가 지급됩니다.</p>
-    <div class="adStage">
-      <span class="mockLabel">AD · 목업</span>
-      <div class="adShapes"><i></i><i></i><i></i></div>
-      <div class="adHeadline">먼지가족 용돈 연구소</div>
-      <div class="adCopy">초등 자녀와 함께 보는 1분 금융 습관 쇼츠</div>
-    </div>
-    <div class="adProgress"><span id="adProgressBar"></span></div>
-    <div class="btnRow">
-      <button type="button" class="btnPrimary" id="adBtn" disabled>광고 종료까지 5초</button>
-      <button type="button" class="btnGhost" id="adLater">PRO로 광고 없애기</button>
-    </div>
-    <p class="fine">실제 광고가 아닌 동선 확인용 목업입니다.</p>
   </div>
 </div>
 
@@ -1415,14 +1103,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = OmokCore;
     winCells: null,
     thinking: false,
     hint: null,
-    hintLeft: 3,
-    pro: false,
     lastMove: null,
     forbidden: [],
     ghost: null
   };
 
-  var aiTimer = null, gen = 0, adTimer = null;
+  var aiTimer = null, gen = 0;
 
   /* ---------- DOM ---------- */
   function $(id) { return document.getElementById(id); }
@@ -1431,18 +1117,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = OmokCore;
 
   var els = {
     themeBtn: $('themeBtn'), themeBtnIcon: $('themeBtnIcon'), themeBtnLabel: $('themeBtnLabel'),
-    proBtn: $('proBtn'), proCard: $('proCard'), proCardBtn: $('proCardBtn'),
     brandSub: $('brandSub'), modeSeg: $('modeSeg'), diffSeg: $('diffSeg'), ruleSeg: $('ruleSeg'),
     diffGroup: $('diffGroup'), ruleHelp: $('ruleHelp'),
     turnDot: $('turnDot'), statusText: $('statusText'), metaText: $('metaText'),
     undoBtn: $('undoBtn'), hintBtn: $('hintBtn'), restartBtn: $('restartBtn'),
-    hintBadge: $('hintBadge'), boardWrap: $('boardWrap'),
+    boardWrap: $('boardWrap'),
     resultOverlay: $('resultOverlay'), resultEmoji: $('resultEmoji'), resultTitle: $('resultTitle'),
     resultDesc: $('resultDesc'), resultAgain: $('resultAgain'), resultClose: $('resultClose'),
-    proOverlay: $('proOverlay'), proTrial: $('proTrial'), proClose: $('proClose'),
-    adOverlay: $('adOverlay'), adModalTitle: $('adModalTitle'), adModalDesc: $('adModalDesc'),
-    adBtn: $('adBtn'), adLater: $('adLater'), adProgressBar: $('adProgressBar'),
-    adBanner: $('adBanner'), adTitle: $('adTitle'), adSub: $('adSub'), adCta: $('adCta'), adClose: $('adClose'),
     toast: $('toast')
   };
 
@@ -1805,21 +1486,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = OmokCore;
     els.metaText.textContent = meta;
 
     els.brandSub.textContent = themeName() + ' · ' + modeName();
-
-    // 힌트 배지
-    if (state.pro) {
-      els.hintBadge.textContent = '∞';
-      els.hintBadge.className = 'badge';
-    } else {
-      els.hintBadge.textContent = String(state.hintLeft);
-      els.hintBadge.className = 'badge' + (state.hintLeft <= 0 ? ' hide' : '');
-    }
-
-    // PRO 표시
-    els.proBtn.classList.toggle('on', state.pro);
-    els.proCardBtn.classList.toggle('on', state.pro);
-    els.proCardBtn.textContent = state.pro ? 'PRO 사용 중' : 'PRO 안내 보기';
-    els.adBanner.classList.toggle('gone', state.pro);
   }
 
   function renderAll() {
@@ -1997,12 +1663,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = OmokCore;
     if (state.over) { toast('게임이 끝났어요. 다시 시작해 주세요.'); return; }
     if (state.thinking) { toast('AI가 두고 있어요. 잠시만요.'); return; }
     if (state.mode === 'ai' && state.turn !== BLACK) { toast('AI 차례에는 힌트를 볼 수 없어요.'); return; }
-    if (!state.pro && state.hintLeft <= 0) { openAd('reward'); return; }
 
     var mv = null;
     try { mv = C.chooseMove(state.board, state.turn, 'hard', state.rule); } catch (e) { mv = null; }
     if (!mv) { toast('둘 수 있는 자리가 없어요.'); return; }
-    if (!state.pro) state.hintLeft--;
     state.hint = mv;
     renderFx();
     updateStatus();
@@ -2066,89 +1730,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = OmokCore;
     els.toast.classList.add('show');
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { els.toast.classList.remove('show'); }, 2100);
-  }
-
-  /* ---------- 광고 목업 ---------- */
-  var adDone = null;
-
-  function openAd(kind) {
-    if (state.pro) return;
-    var secs = kind === 'reward' ? 5 : 3;
-    els.adModalTitle.textContent = kind === 'reward' ? '광고 보고 힌트 받기' : '전면 광고';
-    els.adModalDesc.textContent = kind === 'reward'
-      ? '짧은 광고를 끝까지 보면 힌트 1개를 드려요.'
-      : '무료 버전에서는 새 판을 시작하기 전에 광고가 표시됩니다.';
-    els.adOverlay.hidden = false;
-    els.adBtn.disabled = true;
-    els.adBtn.textContent = '광고 종료까지 ' + secs + '초';
-    els.adProgressBar.style.width = '0%';
-
-    var left = secs;
-    if (adTimer) clearInterval(adTimer);
-    adDone = function () {
-      if (kind === 'reward') {
-        state.hintLeft++;
-        var mv = null;
-        try { mv = C.chooseMove(state.board, state.turn, 'hard', state.rule); } catch (e) {}
-        if (mv) {
-          state.hint = mv;
-          if (state.turn === BLACK || state.mode === 'pvp') { /* 힌트는 다음 힌트 버튼에서도 유지 */ }
-          renderFx();
-        }
-        updateStatus();
-        toast('힌트 1개를 받았어요. (' + coordName(mv ? mv[0] : 7, mv ? mv[1] : 7) + ' 부근)');
-      } else {
-        newGame();
-      }
-    };
-    adTimer = setInterval(function () {
-      left--;
-      els.adProgressBar.style.width = Math.min(100, (secs - left) / secs * 100) + '%';
-      if (left > 0) {
-        els.adBtn.textContent = '광고 종료까지 ' + left + '초';
-      } else {
-        clearInterval(adTimer);
-        adTimer = null;
-        els.adBtn.disabled = false;
-        els.adBtn.textContent = kind === 'reward' ? '힌트 받기' : '계속하기';
-      }
-    }, 1000);
-  }
-
-  function closeAd() {
-    if (adTimer) { clearInterval(adTimer); adTimer = null; }
-    els.adOverlay.hidden = true;
-    adDone = null;
-  }
-
-  function finishAd() {
-    var cb = adDone;
-    if (adTimer) { clearInterval(adTimer); adTimer = null; }
-    els.adOverlay.hidden = true;
-    adDone = null;
-    if (cb) cb();
-  }
-
-  /* ---------- PRO ---------- */
-  function openPro() {
-    els.proTrial.textContent = state.pro ? 'PRO 체험 종료' : 'PRO 체험하기';
-    els.proOverlay.hidden = false;
-  }
-  function enablePro() {
-    state.pro = true;
-    els.proOverlay.hidden = true;
-    try { localStorage.setItem('omok.pro', '1'); } catch (e) {}
-    if (state.over) newGame();
-    updateStatus();
-    renderFx();
-    toast('PRO 체험 중이에요. 광고가 사라지고 힌트가 무제한이에요.');
-  }
-  function disablePro() {
-    state.pro = false;
-    els.proOverlay.hidden = true;
-    try { localStorage.removeItem('omok.pro'); } catch (e) {}
-    updateStatus();
-    toast('PRO 체험을 종료했어요. 무료 버전으로 돌아갑니다.');
   }
 
   /* ---------- 입력 ---------- */
@@ -2231,64 +1812,19 @@ if (typeof module !== 'undefined' && module.exports) module.exports = OmokCore;
   });
   els.resultAgain.addEventListener('click', function () {
     els.resultOverlay.hidden = true;
-    if (!state.pro) openAd('interstitial');
-    else newGame();
+    newGame();
   });
   els.resultClose.addEventListener('click', function () { els.resultOverlay.hidden = true; });
-  els.proBtn.addEventListener('click', openPro);
-  els.proCardBtn.addEventListener('click', function () {
-    openPro();
-  });
-  els.proTrial.addEventListener('click', function () {
-    if (state.pro) disablePro();
-    else enablePro();
-  });
-  els.proClose.addEventListener('click', function () { els.proOverlay.hidden = true; });
-  els.adBtn.addEventListener('click', function () { if (!els.adBtn.disabled) finishAd(); });
-  els.adLater.addEventListener('click', function () {
-    if (adTimer) { clearInterval(adTimer); adTimer = null; }
-    els.adOverlay.hidden = true;
-    adDone = null;
-    openPro();
-  });
-  els.adClose.addEventListener('click', openPro);
-  els.adCta.addEventListener('click', function () {
-    toast('목업 광고입니다. 실제 앱에서는 스토어로 이동해요.');
-  });
   Array.prototype.forEach.call(document.querySelectorAll('.overlay'), function (ov) {
-    ov.addEventListener('click', function (ev) { if (ev.target === ov && ov !== els.adOverlay) ov.hidden = true; });
+    ov.addEventListener('click', function (ev) { if (ev.target === ov) ov.hidden = true; });
   });
-
-  /* ---------- 배너 광고 크리에이티브 ---------- */
-  var creatives = [
-    { t: '먼지가족 용돈 기입장 PDF', s: '초등 자녀 금융 습관, 3초 만에 무료로 받기', c: '받기' },
-    { t: '오목 PRO · 월 2,900원', s: '배너·전면 광고 없이 힌트 무제한', c: '보기' },
-    { t: '주일학교 1분 말씀 쇼츠', s: '먼지가족 채널에서 매주 새 영상', c: '보기' }
-  ];
-  var creativeIdx = 0;
-  function rotateCreative() {
-    creativeIdx = (creativeIdx + 1) % creatives.length;
-    var c = creatives[creativeIdx];
-    els.adTitle.classList.add('fade');
-    els.adSub.classList.add('fade');
-    setTimeout(function () {
-      els.adTitle.textContent = c.t;
-      els.adSub.textContent = c.s;
-      els.adCta.textContent = c.c;
-      els.adTitle.classList.remove('fade');
-      els.adSub.classList.remove('fade');
-    }, 240);
-  }
-  setInterval(rotateCreative, 7000);
 
   /* ---------- 초기화 ---------- */
   (function init() {
-    var savedTheme = null, savedPro = false;
+    var savedTheme = null;
     try {
       savedTheme = localStorage.getItem('omok.theme');
-      savedPro = localStorage.getItem('omok.pro') === '1';
     } catch (e) {}
-    state.pro = savedPro;
     buildBoard();
     setTheme(savedTheme === 'dust' ? 'dust' : 'classic');
     newGame();
@@ -2301,7 +1837,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = OmokCore;
     newGame: newGame, renderAll: renderAll, setTheme: setTheme,
     setMode: setMode, setRule: setRule, setDiff: setDiff,
     chooseMove: C.chooseMove, computeForbidden: computeForbidden,
-    openAd: openAd, finishAd: finishAd, enablePro: enablePro, disablePro: disablePro,
     coordName: coordName, teamName: teamName, pos: pos, STEP: STEP
   };
 })();
